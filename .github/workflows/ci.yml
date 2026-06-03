@@ -5,6 +5,10 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
   build:
 
@@ -49,15 +53,16 @@ jobs:
           name: practice-jar
           path: target/
 
-      - name: Log in to Docker Hub
+      - name: Log in to Github Container Registry (GHCR)
         uses: docker/login-action@v4
         with:
-          username: ${{secrets.DOCKER_USERNAME }}
-          password: ${{secrets.DOCKER_PASSWORD }}
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOCKEN }}
 
       - name: Build and Push Docker Image
         uses: docker/build-push-action@v5
         with:
           context: .
           push: true
-          tags: ${{secrets.DOCKER_USERNAME }}/practicejar:latest
+          tags: ghcr.io/shrikantkumar975/practicejar:latest
